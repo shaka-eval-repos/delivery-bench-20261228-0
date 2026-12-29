@@ -5,6 +5,12 @@ require_relative '../lib/line_decoder'
 
 # Covers LineDecoder.
 class LineDecoderTest < Minitest::Test
+  def test_empty_chunk_keeps_decoder_ready
+    decoder = LineDecoder.new
+    assert_empty decoder.feed('')
+    assert_equal [{ 'id' => 'a' }], decoder.feed(%({"id":"a"}\n))
+  end
+
   def test_complete_record
     assert_equal [{ 'id' => 'a' }], LineDecoder.new.feed("{\"id\":\"a\"}\n")
   end
